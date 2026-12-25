@@ -1,0 +1,81 @@
+/* Full-viewport canvas shell. All in-game art, UI and type are drawn procedurally on the canvas. */
+
+:root {
+  color-scheme: dark;
+  background: #0c1d1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(circle at 50% 38%, #223d36 0%, #112622 48%, #081615 100%);
+  font-family: "Trebuchet MS", "Segoe UI", "DejaVu Sans", sans-serif;
+  color: #fff1d0;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+  background: #142923;
+  image-rendering: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game:focus-visible {
+  outline: 2px solid rgba(255, 210, 118, 0.66);
+  outline-offset: -3px;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 32px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, #27463f, #0c1d1b 74%);
+}
+
+.fallback h1 {
+  margin: 0 0 10px;
+  font: 700 clamp(38px, 8vw, 86px) Georgia, "Palatino Linotype", serif;
+  letter-spacing: 0.06em;
+  color: #ffe2a1;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+.fallback p {
+  margin: 0;
+  font-size: 16px;
+  color: #ead8b1;
+}
